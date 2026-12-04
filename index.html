@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RepLab</title>
+<meta name="description" content="Research-based dumbbell and gym workout tracker.">
+<meta name="theme-color" content="#0e0f12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RepLab">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app"></main>
+<div id="sheet"></div>
+<div id="timer" hidden>
+  <div id="timer-bar"></div>
+  <span id="timer-text">Rest</span>
+  <button data-action="timer-sub">−15</button>
+  <button data-action="timer-add">+15</button>
+  <button data-action="timer-skip">Skip</button>
+</div>
+<nav id="nav" hidden>
+  <button data-action="tab" data-v="train"><span class="ni">🏋️</span>Train</button>
+  <button data-action="tab" data-v="library"><span class="ni">📖</span>Exercises</button>
+  <button data-action="tab" data-v="progress"><span class="ni">📈</span>Progress</button>
+  <button data-action="tab" data-v="learn"><span class="ni">🔬</span>Science</button>
+</nav>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
