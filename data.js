@@ -684,3 +684,13 @@ const TIPS = [
   { title: "Sleep",
     body: "Aim for 7–9 hours. Recovery is when the muscle-building actually happens." },
 ];
+
+// Guided warm-up (general + specific). ~4 minutes, then ramp-up sets.
+const WARMUP = [
+  { anim: "wu_jacks", name: "Jumping Jacks", sec: 45, cue: "Easy pace. Get your heart rate up and your body warm. Too much impact? Step side to side instead." },
+  { anim: "wu_armcircle", name: "Arm Circles", sec: 30, cue: "Big slow circles: 15 seconds forward, 15 seconds backward." },
+  { anim: "wu_squat", name: "Bodyweight Squats", sec: 40, cue: "Arms out in front. Sit deep and slow, and go a bit deeper each rep." },
+  { anim: "wu_hinge", name: "Hip Hinges", sec: 40, cue: "Hands on your thighs. Push your hips back until your hamstrings stretch, then stand tall." },
+  { anim: "wu_lunge", name: "Reverse Lunges", sec: 40, cue: "Alternate legs. Step back softly and keep your chest up." },
+  { anim: "wu_bridge", name: "Glute Bridges", sec: 40, cue: "Squeeze your glutes at the top for 1 second each rep." },
+];

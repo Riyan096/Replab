@@ -316,3 +316,20 @@ const POSES = (() => {
     B: { ank: [118, 116], hip: [100, 96], sh: [98, 56], hand: [102, 10], eb: 1, foot: -40, kb: 1 } };
   return P;
 })();
+
+// ---------- warm-up moves ----------
+(() => {
+  const P = POSES;
+  P.wu_jacks = { front: true,
+    A: { tilt: 0, hipC: [100, 94], ankL: [94, 155], ankR: [106, 155], handL: [87, 98], handR: [113, 98] },
+    B: { tilt: 0, hipC: [100, 97], ankL: [80, 155], ankR: [120, 155], handL: [86, 12], handR: [114, 12] } };
+  P.wu_armcircle = { front: true, hl: ["shR"],
+    A: { tilt: 0, hipC: [100, 94], ankL: [92, 155], ankR: [108, 155], handL: [57, 64], handR: [143, 64] },
+    B: { tilt: 0, hipC: [100, 94], ankL: [92, 155], ankR: [108, 155], handL: [59, 40], handR: [141, 40] } };
+  P.wu_squat = { hl: ["thigh"],
+    A: { ...P.goblet_squat.A, hand: [144, 58] },
+    B: { ...P.goblet_squat.B, hand: [136, 88] } };
+  P.wu_hinge = { ...P.db_rdl, impl: "none" };
+  P.wu_lunge = { ...P.reverse_lunge, impl: "none" };
+  P.wu_bridge = { ...P.hip_thrust_floor, impl: "none" };
+})();
