@@ -182,3 +182,62 @@ input:focus { outline: 2px solid var(--accent); border-color: transparent; }
 .exthumb .thumb { width: 64px; height: 52px; display: block; }
 .exthumb span { position: absolute; right: 3px; bottom: 2px; font-size: 10px; color: var(--accent); }
 .exname { font-size: 17px; }
+
+/* ---- v3: routines, feel ratings, charts, photos, schedule ---- */
+.center { text-align: center; }
+.section-sm { margin: 20px 4px 10px; font-size: 15px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+.routine { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; color: var(--text); }
+.routine b { display: block; }
+.routine .muted { display: block; }
+.r-ic { font-size: 28px; width: 44px; height: 44px; display: grid; place-items: center; background: var(--card2); border-radius: 12px; flex: none; }
+.today { display: flex; flex-direction: column; gap: 4px; }
+.today-h { margin: 6px 4px 8px; }
+.today-h h2 { margin-bottom: 0; }
+.hero.secondary { opacity: .92; }
+.warm { display: flex; align-items: center; gap: 12px; border: 1px solid #5a3220; background: linear-gradient(135deg, #3a2014, #1a1c21 70%); }
+.warm b { display: block; }
+.warm .muted { display: block; }
+.warm-btns { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.feel { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: -2px 0 10px 40px; }
+.feel .muted { width: 100%; margin-bottom: 6px; }
+.feel .chip { font-size: 13px; padding: 6px 10px; }
+.note.stall { border-left: 3px solid #ffcc00; }
+.exnote { font-size: 14px; padding: 8px 10px; margin: 4px 0 6px; background: transparent; border-style: dashed; }
+.mynote { background: var(--card2); border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+.sheet.tall { min-height: 80vh; }
+.rt-clock { text-align: center; margin: 10px 0 14px; }
+.rt-clock span { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -1px; }
+.rt-clock.rest span { color: #5b8cff; }
+.rt-track { height: 6px; background: var(--card2); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.rt-track span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s linear; font-size: 0; }
+.rt-clock.rest .rt-track span { background: #5b8cff; }
+.rt-ctrl { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; }
+.rt-ctrl .btn { margin: 0; }
+.rt-ctrl .btn[disabled] { opacity: .35; }
+.chart { margin: 8px 0 0; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .ax { fill: var(--muted); font-size: 10px; }
+.chart .tip { color: var(--muted); font-size: 13px; text-align: center; margin-top: 2px; min-height: 18px; }
+.heat { width: 100%; height: auto; display: block; margin: 6px 0; }
+.heat .ax { fill: var(--muted); font-size: 10px; }
+.hm { fill: #23262d; }
+.hm.lift { fill: #ff7a45; }
+.hm.act { fill: rgba(255,122,69,.4); }
+.hm.today { stroke: var(--text); stroke-width: 1.5; }
+.hm.future { opacity: .35; }
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.ph { position: relative; aspect-ratio: 3/4; border-radius: 10px; overflow: hidden; background: var(--card2); padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--muted); font-size: 26px; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph span { position: absolute; bottom: 0; left: 0; right: 0; font-size: 11px; background: rgba(0,0,0,.55); color: #fff; padding: 3px; text-align: center; }
+.ph.add span { position: static; background: none; color: var(--muted); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.compare figure { margin: 0; }
+.compare img, .photo-full { width: 100%; border-radius: 12px; display: block; }
+.compare figcaption { text-align: center; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.schedrow { display: grid; grid-template-columns: 40px 1fr 104px; gap: 8px; align-items: center; margin: 6px 0; }
+.seg.mini { margin: 0; }
+.seg.mini button { padding: 7px 2px; font-size: 13px; }
+.schedrow input { padding: 7px 6px; font-size: 15px; }
+.schedrow input:disabled { opacity: .35; }
+.warn { color: #ffcc00; }
+.warn-dot { font-size: 13px; }

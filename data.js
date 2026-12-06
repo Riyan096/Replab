@@ -694,3 +694,35 @@ const WARMUP = [
   { anim: "wu_lunge", name: "Reverse Lunges", sec: 40, cue: "Alternate legs. Step back softly and keep your chest up." },
   { anim: "wu_bridge", name: "Glute Bridges", sec: 40, cue: "Squeeze your glutes at the top for 1 second each rep." },
 ];
+
+// Guided routines (indoor, no equipment). Each move: work seconds, then rest seconds.
+const ROUTINES = {
+  warmup: { name: "5-min warm-up", icon: "🔥", rounds: 1, rest: 5, moves: WARMUP,
+    after: "Now do 1–2 light sets of 8–10 reps of your first exercise before your work sets." },
+  mobility: { name: "Mobility & stretch", icon: "🧘", rounds: 2, rest: 10,
+    blurb: "Loosens tight hips, hamstrings and shoulders from sitting. Great on rest days and helps recovery.",
+    moves: [
+      { anim: "wu_armcircle", name: "Arm Circles", sec: 40, cue: "Slow, big circles. Switch direction halfway." },
+      { anim: "wu_squat", name: "Deep Squat Hold", sec: 40, cue: "Sit as deep as you can, heels down. Push your knees out with your elbows. Breathe slowly." },
+      { anim: "wu_lunge", name: "Lunge Hip-Flexor Stretch", sec: 40, cue: "Back knee down. Squeeze that side's glute and shift your hips forward. Switch sides halfway." },
+      { anim: "wu_hinge", name: "Hamstring Hinge", sec: 40, cue: "Soft knees. Hinge until you feel a stretch behind your legs. Hold, then rise slowly." },
+      { anim: "wu_bridge", name: "Glute Bridge Hold", sec: 40, cue: "Hold the top, squeezing your glutes. Lower for 3 seconds every 10 seconds." },
+      { anim: "dead_bug", name: "Dead Bug", sec: 40, cue: "Lower back pressed down. Slow, alternating sides. Breathe out as you reach." },
+    ] },
+  cardio: { name: "Indoor cardio circuit", icon: "❤️", rounds: 3, rest: 20,
+    blurb: "Low-impact and quiet enough for an apartment. Raises your heart rate and burns calories without tiring out your lifting muscles.",
+    moves: [
+      { anim: "wu_jacks", name: "Jacks (or Step Jacks)", sec: 40, cue: "Quiet option: step one foot out at a time while raising your arms." },
+      { anim: "wu_squat", name: "Bodyweight Squats", sec: 40, cue: "Steady pace. Sit deep, stand tall." },
+      { anim: "wu_lunge", name: "Alternating Reverse Lunges", sec: 40, cue: "Step back softly. Keep moving." },
+      { anim: "pushup", name: "Push-Ups (hands on couch OK)", sec: 40, cue: "Any version. Keep your body in a straight line." },
+      { anim: "wu_bridge", name: "Fast Glute Bridges", sec: 40, cue: "Drive up quickly, lower with control." },
+      { anim: "dead_bug", name: "Dead Bugs", sec: 40, cue: "Catch your breath while working your abs. Slow and controlled." },
+    ] },
+};
+function routineSteps(key) {
+  const r = ROUTINES[key], steps = [];
+  for (let k = 0; k < r.rounds; k++) r.moves.forEach((m, i) => steps.push({ ...m, round: k + 1, rest: (k === r.rounds - 1 && i === r.moves.length - 1) ? 0 : r.rest }));
+  return steps;
+}
+function routineMinutes(key) { return Math.round(routineSteps(key).reduce((t, s) => t + s.sec + s.rest, 0) / 60); }
